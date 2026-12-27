@@ -1,0 +1,27 @@
+# The current master of all packages up to crossbar, as one installable environment.
+# Not a package: never built or published. See README.md.
+[project]
+name = "wamp-head-is-gold"
+version = "0"
+description = "Lock file for the current master of all packages up to crossbar"
+requires-python = ">=3.12"
+dependencies = ["txaio", "autobahn[all]", "zlmdb[numpy]", "xbr", "cfxdb", "crossbar[db]"]
+
+[dependency-groups]
+# needed to run the unit tests of crossbar in this environment;
+# the limit for pytest is the one of crossbar
+test = ["mock", "pytest>=7.2.1,<9.2", "pytest-twisted"]
+
+[tool.uv]
+package = false
+# the db extra of crossbar is not available on PyPy
+environments = ["platform_python_implementation == 'CPython'"]
+
+# uv.lock records the exact commit of each
+[tool.uv.sources]
+txaio = { git = "https://github.com/crossbario/txaio.git", branch = "master" }
+autobahn = { git = "https://github.com/crossbario/autobahn-python.git", branch = "master" }
+zlmdb = { git = "https://github.com/crossbario/zlmdb.git", branch = "master" }
+xbr = { git = "https://github.com/crossbario/wamp-xbr.git", branch = "master" }
+cfxdb = { git = "https://github.com/crossbario/cfxdb.git", branch = "master" }
+crossbar = { git = "https://github.com/crossbario/crossbar.git", branch = "master" }
