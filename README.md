@@ -5,8 +5,9 @@ the fleet, in which cohorts, and the rollouts applied to them.
 
 The tools that read this repository are in
 [wamp-proto/wamp-cicd `fleet/`](https://github.com/wamp-proto/wamp-cicd/tree/main/fleet)
-(pinned here as `.cicd/`); this repository holds only the definition. The rollout records under
-`rollouts/` are written by the fleet driver (the AAIARE Fleet Manager).
+(pinned here as `.cicd/`); this repository holds the definition, and in
+[`head-is-gold/`](head-is-gold/README.md) a lock file for the current `master` of the packages up to
+crossbar. The rollout records under `rollouts/` are written by the fleet driver (the AAIARE Fleet Manager).
 
 ## Terms
 
@@ -24,6 +25,7 @@ The tools that read this repository are in
 |---|---|
 | [`fleet.toml`](fleet.toml) | the inventory: the cohorts, and every repository with its GitHub slug, default branch and cohorts. **Generated - do not edit by hand.** |
 | [`rollouts/<id>/rollout.toml`](rollouts/) | one record per rollout, `<id>` = `YYYYMMDD-<aspect>[-N]`; the index is [`rollouts/README.md`](rollouts/README.md) (generated). |
+| [`head-is-gold/`](head-is-gold/README.md) | the current `master` of all packages up to crossbar as one lock file, for development and testing between releases. |
 | `.ai/`, `.cicd/` | the shared AI policy and CI/CD tooling, as in every repository of the fleet. |
 | `.audit/` | the AI-assistance disclosure per branch. |
 
